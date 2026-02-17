@@ -1,0 +1,22 @@
+{
+  "id": "decode-gemini-pro",
+  "name": "Decode Solution",
+  "model": "opus",
+  "continuationMode": "continue-previous",
+  "promptFile": "./prompts/decode-gemini-pro.md",
+  "checkpointedFiles": [
+    "notes/**",
+    "scripts/**",
+    "decoded/**"
+  ],
+  "rigSetup": [
+    {
+      "type": "command",
+      "command": {
+        "run": "mkdir decoded",
+        "workingDirectory": "project"
+      },
+      "allowFailure": true
+    }
+  ]
+}

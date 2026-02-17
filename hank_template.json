@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/hankweave@latest/schemas/hank.schema.json",
+  "meta": {
+    "name": "Jeff Disk",
+    "version": "1.0.0",
+    "description": "A simple hankweave declarative for decipher message."
+  },
+  "globalSystemPromptFile": ["./prompts/system.md"],
+  "hank": [
+    "./codons/analyze-gemini-flash.json",
+    {
+      "type": "loop",
+      "id": "decoding-loop",
+      "name": "Hypothesis and Decoding Loop",
+      "terminateOn": { "type": "iterationLimit", "limit": 2 },
+      "codons": [
+        "./codons/hypothesize-gemini-pro.json",
+        "./codons/decode-gemini-pro.json"
+      ]
+    },
+    "./codons/display-results-gemini-flash.json"
+  ]
+}

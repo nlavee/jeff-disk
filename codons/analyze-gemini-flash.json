@@ -1,0 +1,48 @@
+{
+  "id": "analyze-gemini-flash",
+  "name": "Analyze Project",
+  "model": "haiku",
+  "continuationMode": "fresh",
+  "promptFile": "./prompts/analyze-gemini-flash.md",
+  "checkpointedFiles": [
+    "notes/**",
+    "scripts/**"
+  ],
+  "rigSetup": [
+    {
+      "type": "command",
+      "command": {
+        "run": "mkdir scripts scripts/test data",
+        "workingDirectory": "project"
+      }
+    },
+    {
+      "type": "copy",
+      "copy": {
+        "from": "./rig-files/scripts/ocr_extract.py",
+        "to": "scripts/ocr_extract.py"
+      }
+    },
+    {
+      "type": "copy",
+      "copy": {
+        "from": "./rig-files/scripts/requirements.txt",
+        "to": "scripts/requirements.txt"
+      }
+    },
+    {
+      "type": "copy",
+      "copy": {
+        "from": "./rig-files/scripts/test/run_test.py",
+        "to": "scripts/test/run_test.py"
+      }
+    },
+    {
+      "type": "copy",
+      "copy": {
+        "from": "./data/example.png",
+        "to": "data/example.png"
+      }
+    }
+  ]
+}

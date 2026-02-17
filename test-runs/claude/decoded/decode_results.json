@@ -1,0 +1,28 @@
+[
+  {
+    "method": "vigenere",
+    "key": "CRYTTII",
+    "plaintext": "In tde Shinoni world... et's not hkw you lire. It's hos\nyow die... Ohinebi'o life is jot meacqred by hkw they\nleve. But rwther it'o measurad by whap they majage to\naycompnioh, befora their daath. My lefe has raally bean\nfwln ob nothinc but faihure. conpinwanlu rejectad by\nTsujade. Unanle to stkp my friand, and ujable to lrotect\naither mu Studenp or my mgjtor. Comlared to phe greap\nand celabrated zeeds of phe Hokace. My acteons are\npriflinc insigneficant phings ildeed, I wesh that e\ncowld hwve Died hike eacd of the Hkkage. A twle is onhy\nas gooz as its fenal turl of evenps. A plot pwyst... anz\nmystakas are an emportalt part ob the pnop tso. I'vg\nhived my hife alwwys beliaving thwt the leosons I\nlaarned ane what hkned me... I owore I'd wccomplesh a\ndeez so Greap. That it Sould obhiterata all my fwilures.\nE die... \u00a2 hwcecacs Zyicovx . Hk ltami ayai's bdd zt lam\nhbgpdsys af gd. Boi ayih... ms esft iwcha. Dy iacc\nlgdxna apbe ihch, aye vrypa cogd yckvr erieovsxex. Iort\nX wijsu bt tbt vee io ajpue p rykvcuiiyc. H gegsic dyo\nlifc trkt a aglrt rhixjv twan lpcl qrccn viihyg wvare ig\nkvsirorazoc ti iov wdrfs vw twe Mwpeoqi. C iofuvhq X\ndfuad xtmvai Pwxu, jtdp nwl Rkptmjrz, acd mpcv twe qdycd\nurib kvsirorazoc. Boi pg twe yck... Z fpyf iort ioi. Wvn\npntcubc... hdw mpk khpt nwpj wxlf ql... kht ehspgg iwcha\nko ihy ihce df Dxyrina nwl Xaaluca. Nhpt u lvitwlyhz\njtdrs xa kugnys vlt io vt\n\n",
+    "validation": {
+      "common_word_hits": 7,
+      "single_letter_validity": "7/16",
+      "chi_squared": 427.6362615735885,
+      "looks_valid": false
+    },
+    "key_length": 7,
+    "avg_chi_squared": 189.76215147583434
+  },
+  {
+    "method": "beaufort",
+    "key": "CRYTTII",
+    "plaintext": "Sn hxw Itsnmns emjpx... wh'i nmh tqe cmg psjw. Sh'i tmi\ncme xsw... Mtsnwzs'm psvw si rmh owaykjwx zc tqe htwc\npwfw. Zgh jehtwj sh'm owaigjax zc etal htwc oarauw hm\nacymolnsmt, zwvmja htwsj xaaht. Oc pwvw tai jaappc zwan\nvepn mz nmhtsny zgh vastgjw. ymnlsneanpg jwrwyhax zc\nHigraxw. Gnanpw hm ihql oc vjsanx, anx grazpw hm pjmhwyh\nashtwj og Ihgxwnl mj oc ourhmj. Ymopajwx hm ltw ujwal\nanx ywpazjahwx bwwxi mv ltw Tmqayw. Oc ayhwmni ajw\nljsvpsny snisunwvsyanh ltsnui spxwwx, S ewit htah w\nymepx tefw Xswx tsqw wayx mv htw Tqqauw. A hepw si mntc\nai ummb ai shi vwnap hgjp mv wfwnli. A lpmh lecih... anb\nocihaqai ajw an wolmjhaph lajh mz htw lnml him. S'fu\ntsfwx oc tsvw apeeci zwpsafsnu hteh htw pwmimni S\npaajnwx anw etah tqnwx ow... S memjw S'x eyymolpwit a\nxwwb im Ujwal. Htah sh Imgpx mztshwjaha app oc vespgjwi.\nW xsw... \u00a2 teywyayi Bcsymfd . Tq phaos acas'i zxx bh pao\ntzulxici av ux. Zms acst... oi wivh seyta. Xc sayy\npuxdna alzw styt, acw fjcla ymux cyqfj wjswmfidwd. Smjh\nD esrig zh hzh fww sm arlgw l jcqfygsscy. T uwuisy xcm\npsvy hjqh a aupjh jtsdrf hean plyp kjyyn fsstcu efajw su\nqfisjmjabmy hs smf exjvi fe hew Oelwmks. Y smvgftk D\nxvgax dhofas Ledg, rhxl nep Jqlhorjb, ayx olyf hew kxcyx\ngjsz qfisjmjabmy. Zms lu hew cyq... B vlcv smjh sms. Efn\nlnhygzy... txe olq qtlh nelr edpv kp... qth wtiluu seyta\nqm stc styw xv Xdcjsna nep Daapgya. Ntlh g pfshepctb\nrhxji da qgunci fph sm fh\n\n",
+    "validation": {
+      "common_word_hits": 0,
+      "single_letter_validity": "4/16",
+      "chi_squared": 3461.6865166623957,
+      "looks_valid": false
+    },
+    "key_length": 7,
+    "avg_chi_squared": 189.76215147583434
+  }
+]

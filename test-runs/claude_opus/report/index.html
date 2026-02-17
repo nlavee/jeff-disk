@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decoding Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #212529;
+            --accent-color: #3b82f6;
+            --border-color: #e9ecef;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+        h1 { margin-bottom: 20px; }
+        .container {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            overflow: hidden;
+        }
+        .panel {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .panel-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: #f1f3f5;
+            font-weight: 600;
+        }
+        .panel-content {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        img.evidence {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .metric-card {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+        }
+        .solution-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .solution-item:last-child { border-bottom: none; }
+        .label {
+            font-size: 0.85em;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .value {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            white-space: pre-wrap;
+        }
+        .decoded-text {
+            font-family: 'Courier New', monospace;
+            background: #eef2ff;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-color);
+        }
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            body { height: auto; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Decoding Analysis Report</h1>
+    
+    <div class="container">
+        <!-- Left Panel: Evidence -->
+        <div class="panel">
+            <div class="panel-header">Original Evidence</div>
+            <div class="panel-content">
+                <img src="../data/example.png" alt="Original Encoded Image" class="evidence">
+                
+                <div style="margin-top: 20px;">
+                    <h3>Extracted Metadata</h3>
+                    
+                    <div class="metric-card">
+                        <div class="label">Text (OCR)</div>
+                        <div class="value" style="font-size: 0.9em;">Ke rwx Apkemgb ewtcb... xm&#x27;a vqk fdp gww cgkx. Qb&#x27;u yml
+rwe fzc... Haqvgsg&#x27;h eqng zq chb ugrajkml dp fdp bpgp
+jxom. Jwk ppmpmt zr&#x27;h fmiulptw jg yyyi mpma dyctom vf
+yrvwuregha, jmhfpt mpmki bttbp. Op jxym pcj ptttta sctg
+nene mu gwbjzlv ucb hrganzm. eflibvecejn kmrgtrtw jg
+Vjsctlm. Weygem bq jrdi ug higtgl, ipu sctjtg km ekwbgtr
+tbbpgi kn Lbcfvli hz ua decmwz. Efketzmf km iam otvyi
+tvl evjtuzivvb sxmlu fd iam Pqbyvx. Ug ctrxhva cic
+ikqnnzlv bvakxlxyqkcer iaqvij gewmmf, Z uxlp bjrr x
+vwenu fpom Lk...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Solution -->
+        <div class="panel">
+            <div class="panel-header">Decoded Solution</div>
+            <div class="panel-content">
+<div class="solution-item">
+    <div class="label">Method Used</div>
+    <div class="value"><strong>Vigenere cipher decryption with key &#x27;CRYPTII&#x27; (length 7, shifts: C=2, R=17, Y=24, P=15, T=19, I=8, I=8). The special character ¢ (cent sign) acts as a key-advancing token that shifts the key cycle by one position without producing decrypted output. All non-alphabetic characters (spaces, punctuation, newlines) are preserved in place and do not advance the key, except for the ¢ which does advance the key.</strong> (Confidence: high)</div>
+
+    <div class="label">Decoded Message</div>
+    <div class="value decoded-text">In the Shinori world... it&#x27;s not how you live. It&#x27;s how
+yow die... Shinebi&#x27;s life is not meacured by how they
+live. But rather it&#x27;s measured by what they manage to
+accompnish, before their death. My life has really been
+fwln of nothing but failure. continwanly rejected by
+Tsunade. Unarle to stop my friend, and unable to protect
+either my Student or my mgntor. Compared to the great
+and celebrated deeds of the Hokage. My actions are
+trifling insignificant things ipdeed, I wish that i
+cowld have Died like each of the Hokage. A tale is only
+as good as its final turp of events. A plot twyst... and
+mystakes are an importapt part of the pnot tso. I&#x27;vg
+lived my life always believing that the lessons I
+learned are what honed me... I swore I&#x27;d accomplish a
+deed so Great. That it Would obliterate all my failures.
+I die... ¢ splenaid Shinobi . At least that&#x27;s how it was
+supposed to go. But this... my plot twist. My tain
+epding like this, the great lord ender prophesied. That
+I would be the one to guide a revolutien. A person who
+wiln make a great choice that will bring either peace or
+destruction to the world of the Shinobi. I thoughw I
+would defeat Pcin, stop the Akatsuki, and save the world
+from destruction. But ip the end... I fayl that too. How
+pytiful... how sad that this will be... the endipg twist
+to the tale of Jiraiya the Gallant. What a worthless
+story it turned out to be</div>
+
+    <div class="label">Reasoning</div>
+    <div class="value">Multiple independent lines of evidence converge on this solution: (1) The Index of Coincidence of 0.043 is characteristic of a polyalphabetic cipher. (2) 13 unique single-letter cipher words rule out monoalphabetic substitution. (3) Kasiski examination found the 11-character sequence &#x27;btlbzwtrxhv&#x27; repeating at distance 91 = 7 x 13, confirming key length 7. Factor 7 divides 35 repeated-sequence distances, far more than any other factor. (4) Splitting into 7 streams raises per-stream IoC from 0.043 to 0.056, approaching English (0.067). (5) Chi-squared frequency analysis independently recovers the key as &#x27;CRYPTII&#x27;. (6) The decrypted text is a recognizable passage: Jiraiya&#x27;s death monologue from Naruto Shippuden, beginning &#x27;In the Shinobi world... it&#x27;s not how you live. It&#x27;s how you die...&#x27; and ending &#x27;...What a worthless story it turned out to be.&#x27; (7) Independent analysis of the second half (after the cent sign) recovers the key &#x27;RYPTIIC&#x27;, which is &#x27;CRYPTII&#x27; rotated by 1 position, confirming the cent sign advances the key. (8) Independent verification: 83% of decoded words match a common English word list (219/264 words). Alternative hypotheses tested and ruled out: key length 14 (&#x27;CRYPTIICRYPFII&#x27;) scored only 61.7% word match and introduced far more errors; Beaufort cipher with same key produced gibberish (4.9% match). Approximately 27 scattered single-character errors remain (e.g., &#x27;Shinori&#x27; for &#x27;Shinobi&#x27;, &#x27;yow&#x27; for &#x27;you&#x27;, &#x27;meacured&#x27; for &#x27;measured&#x27;), likely due to OCR noise in the source image rather than a decryption error — the errors appear at inconsistent key positions and do not follow a systematic pattern.</div>
+</div>
+
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

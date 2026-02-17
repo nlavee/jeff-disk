@@ -1,0 +1,4 @@
+.hankweave/
+*.log
+node_modules/
+rig-files/report_templates/scripts/venv/

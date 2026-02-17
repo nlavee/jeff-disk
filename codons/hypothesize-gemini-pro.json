@@ -1,0 +1,11 @@
+{
+  "id": "hypothesize-gemini-pro",
+  "name": "Hypothesize solution",
+  "model": "opus",
+  "continuationMode": "fresh",
+  "promptFile": "./prompts/hypothesize-gemini-pro.md",
+  "checkpointedFiles": [
+    "notes/**",
+    "scripts/**"
+  ]
+}

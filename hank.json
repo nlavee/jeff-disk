@@ -1,0 +1,171 @@
+{
+  "$schema": "https://unpkg.com/hankweave@latest/schemas/hank.schema.json",
+  "meta": {
+    "name": "Jeff Disk",
+    "version": "1.0.0",
+    "description": "A simple hankweave declarative for decipher message."
+  },
+  "globalSystemPromptFile": [
+    "./prompts/system.md"
+  ],
+  "hank": [
+    {
+      "id": "analyze-gemini-flash",
+      "name": "Analyze Project",
+      "model": "haiku",
+      "continuationMode": "fresh",
+      "promptFile": "./prompts/analyze-gemini-flash.md",
+      "checkpointedFiles": [
+        "notes/**",
+        "scripts/**"
+      ],
+      "rigSetup": [
+        {
+          "type": "command",
+          "command": {
+            "run": "mkdir scripts scripts/test data",
+            "workingDirectory": "project"
+          }
+        },
+        {
+          "type": "copy",
+          "copy": {
+            "from": "./rig-files/scripts/ocr_extract.py",
+            "to": "scripts/ocr_extract.py"
+          }
+        },
+        {
+          "type": "copy",
+          "copy": {
+            "from": "./rig-files/scripts/requirements.txt",
+            "to": "scripts/requirements.txt"
+          }
+        },
+        {
+          "type": "copy",
+          "copy": {
+            "from": "./rig-files/scripts/test/run_test.py",
+            "to": "scripts/test/run_test.py"
+          }
+        },
+        {
+          "type": "copy",
+          "copy": {
+            "from": "./data/example.png",
+            "to": "data/example.png"
+          }
+        }
+      ]
+    },
+    {
+      "type": "loop",
+      "id": "decoding-loop",
+      "name": "Hypothesis and Decoding Loop",
+      "terminateOn": {
+        "type": "iterationLimit",
+        "limit": 2
+      },
+      "codons": [
+        {
+          "id": "hypothesize-gemini-pro",
+          "name": "Hypothesize solution",
+          "model": "opus",
+          "continuationMode": "fresh",
+          "promptFile": "./prompts/hypothesize-gemini-pro.md",
+          "checkpointedFiles": [
+            "notes/**",
+            "scripts/**"
+          ]
+        },
+        {
+          "id": "decode-gemini-pro",
+          "name": "Decode Solution",
+          "model": "opus",
+          "continuationMode": "continue-previous",
+          "promptFile": "./prompts/decode-gemini-pro.md",
+          "checkpointedFiles": [
+            "notes/**",
+            "scripts/**",
+            "decoded/**"
+          ],
+          "rigSetup": [
+            {
+              "type": "command",
+              "command": {
+                "run": "mkdir decoded",
+                "workingDirectory": "project"
+              },
+              "allowFailure": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "display-results-gemini-flash",
+      "name": "Display Results (Web App)",
+      "model": "haiku",
+      "continuationMode": "fresh",
+      "promptFile": "./prompts/display-results-gemini-flash.md",
+      "checkpointedFiles": [
+        "notes/**",
+        "decoded/**",
+        "data/**",
+        "report/**"
+      ],
+      "rigSetup": [
+        {
+          "type": "command",
+          "command": {
+            "run": "mkdir -p report output output/data",
+            "workingDirectory": "project"
+          },
+          "allowFailure": true
+        },
+        {
+          "type": "copy",
+          "copy": {
+            "from": "./rig-files/scripts/generate_report.py",
+            "to": "scripts/generate_report.py"
+          }
+        },
+        {
+          "type": "copy",
+          "copy": {
+            "from": "./rig-files/report_templates",
+            "to": "report_templates"
+          }
+        },
+        {
+          "type": "copy",
+          "copy": {
+            "from": "./rig-files/scripts/requirements.txt",
+            "to": "scripts/requirements.txt"
+          }
+        },
+        {
+          "type": "command",
+          "command": {
+            "run": "python3 -m venv venv && . venv/bin/activate && pip install -r scripts/requirements.txt",
+            "workingDirectory": "project"
+          }
+        },
+        {
+          "type": "copy",
+          "copy": {
+            "from": "data/example.png",
+            "to": "output/data"
+          }
+        }
+      ],
+      "outputFiles": [
+        {
+          "copy": [
+            "output/index.html",
+            "output/data/**"
+          ]
+        }
+      ]
+    }
+  ]
+}
