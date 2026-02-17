@@ -2,14 +2,14 @@
 
 **Jeff Disk** represents my next step after [BetterYou](https://github.com/nlavee/BetterYou), leveraging [Hankweave](https://hankweave.southbridge.ai/) to explore agentic workflows for cryptographic puzzle solving.
 
-Named after the [Jefferson Disk](https://en.wikipedia.org/wiki/Jefferson_disk), it aims to test the execution LLM harness on deterministic, tractable problems.
+Named after the [Jefferson Disk](https://en.wikipedia.org/wiki/Jefferson_disk), it aims to test the execution LLM harness problems.
 
 ## Case Study: Deciphering the Naruto Monologue
 
 To test the system, I used a simple substitution cipher generated via [cryptii.com](https://cryptii.com/). The plaintext is a monologue from the anime *Naruto*.
 
 ### Setup
-![Example Easy Setup](data/examples/example_easy_setup.png)
+![Example Easy Setup](examples/example_easy_setup.png)
 
 ### The Challenge: OCR Noise
 The primary difficulty lay not in the cipher itself, but in the specific image noise which confused the OCR engine. Notably, the letter `c` was frequently misread as `¢`.
@@ -28,9 +28,9 @@ I evaluated the workflow against three model configurations. All correctly ident
 
 | Model Config | Cost | Result |
 | :--- | :--- | :--- |
-| **Gemini 2.5 Flash / 3 Pro** | ~$2.50 | ![Gemini Result](data/examples/gemini_decipher.png) |
-| **Claude Haiku / Sonnet** | ~$2.00 | ![Claude Result](data/examples/claude_decipher.png) |
-| **Claude Haiku / Opus** | ~$5.54 | ![Claude Opus Result](data/examples/claude_opus_decipher.png) |
+| **Gemini 2.5 Flash / 3 Pro** | ~$2.50 | ![Gemini Result](examples/gemini_decipher.png) |
+| **Claude Haiku / Sonnet** | ~$2.00 | ![Claude Result](examples/claude_decipher.png) |
+| **Claude Haiku / Opus** | ~$5.54 | ![Claude Opus Result](examples/claude_opus_decipher.png) |
 
 ---
 
@@ -83,9 +83,7 @@ In the Shinori world... it's not how you live. It's how<br>yow die... Shinebi's 
 
 ## How It Works
 
-Jeff Disk constrains the problem space to be **deterministic** and **tractable**—aiming to replicate human deduction at machine speed rather than relying on indefinite token consumption.
-
-It employs **[Hankweave Loops](https://hankweave.southbridge.ai/concepts/loops/)**, where each iteration of hypothesizing and decoding refines the context produced by the previous one.
+The program employs **[Hankweave Loops](https://hankweave.southbridge.ai/concepts/loops/)**, where each iteration of hypothesizing and decoding refines the context produced by the previous one.
 
 ### Workflow
 
@@ -146,7 +144,8 @@ The system currently struggles with inputs where the text extraction is too loss
 
 - `hank.json` — Workflow definition (codons, models, file tracking)
 - `prompts/` — Prompt files for each codon (one per harness)
-- `data/` — Sample files to analyze (excludes `data/examples`)
+- `data/` — Sample files to analyze
+- `examples/` — Case study and example images
 - `.gitignore` — Ignore patterns for execution artifacts
 - `rig-files/` — Helper scripts and tools
     - `scripts/` — Python scripts (e.g., `ocr_extract.py`)
