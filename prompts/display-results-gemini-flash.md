@@ -13,7 +13,7 @@ You have access to:
 Create a single-file HTML web application that visualizes the decoding process and results.
 
 ## Instructions
-13.  **Generate Report**:
+1.  **Generate Report**:
     -   Run the Python script `scripts/generate_report.py`.
     -   This script uses HTML templates from the `report_templates/` directory to generate the final `output/index.html`.
     -   Command:

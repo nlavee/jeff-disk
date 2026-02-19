@@ -1,14 +1,14 @@
 {
   "id": "display-results-gemini-flash",
   "name": "Display Results (Web App)",
-  "model": "haiku",
+  "model": "gemini-2.5-flash",
   "continuationMode": "fresh",
   "promptFile": "./prompts/display-results-gemini-flash.md",
   "checkpointedFiles": [
     "notes/**",
     "decoded/**",
     "data/**",
-    "report/**"
+    "output/**"
   ],
   "rigSetup": [
     {
@@ -41,18 +41,11 @@
       }
     },
     {
-      "type": "command",
-      "command": {
-        "run": "python3 -m venv venv && . venv/bin/activate && pip install -r scripts/requirements.txt",
-        "workingDirectory": "project"
+      "type": "copy",
+      "copy": {
+        "from": "./data/example.png",
+        "to": "output/data"
       }
-    },
-    {
-        "type": "copy",
-        "copy": {
-            "from": "data/example.png",
-            "to": "output/data"
-        }
     }
   ],
   "outputFiles": [

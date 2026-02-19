@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "build": "python3 utils/merge_codons.py"
+  },
   "dependencies": {
     "hankweave": "^0.5.0"
   }

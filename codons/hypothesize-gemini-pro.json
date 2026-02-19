@@ -1,7 +1,7 @@
 {
   "id": "hypothesize-gemini-pro",
   "name": "Hypothesize solution",
-  "model": "opus",
+  "model": "gemini-3-pro-preview",
   "continuationMode": "fresh",
   "promptFile": "./prompts/hypothesize-gemini-pro.md",
   "checkpointedFiles": [

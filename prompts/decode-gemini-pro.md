@@ -10,7 +10,6 @@ You have access to:
 Implement the most promising hypothesis to decode the message.
 
 ## Instructions
-## Instructions
 1.  **Check Previous Success**:
     -   If a coherent and confident solution has already been found in a previous iteration (visible in history or `decoded/example_solution.json`), you may verify it and output it again.
     -   If the solution is complete, you can maintain the same output.

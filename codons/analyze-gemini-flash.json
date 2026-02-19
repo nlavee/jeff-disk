@@ -1,7 +1,7 @@
 {
   "id": "analyze-gemini-flash",
   "name": "Analyze Project",
-  "model": "haiku",
+  "model": "gemini-2.5-flash",
   "continuationMode": "fresh",
   "promptFile": "./prompts/analyze-gemini-flash.md",
   "checkpointedFiles": [
@@ -12,7 +12,7 @@
     {
       "type": "command",
       "command": {
-        "run": "mkdir scripts scripts/test data",
+        "run": "mkdir -p scripts/test data",
         "workingDirectory": "project"
       }
     },
@@ -42,6 +42,13 @@
       "copy": {
         "from": "./data/example.png",
         "to": "data/example.png"
+      }
+    },
+    {
+      "type": "command",
+      "command": {
+        "run": "python3 -m venv venv && venv/bin/pip install -r scripts/requirements.txt",
+        "workingDirectory": "project"
       }
     }
   ]

@@ -16,34 +16,21 @@ The environment has been pre-configured with the following tools and scripts bas
 
 Please execute the following steps to analyze the provided data:
 
-1.  **Setup and Verify Environment**:
-    -   Initialize the virtual environment and install dependencies.
-    -   Run the test suite to ensure the environment is correctly configured.
-    -   Commands:
+1.  **Verify Environment**:
+    -   The virtual environment and dependencies have been pre-configured by the rig setup.
+    -   Run the test suite to confirm everything is working:
         ```bash
-        # Create venv if it doesn't exist
-        python3 -m venv venv || true
-        
-        # Activate text (or use venv/bin/python3 directly)
-        source venv/bin/activate
-        
-        # Install requirements
-        pip3 install -r scripts/requirements.txt
-        
-        # Make scripts executable
-        chmod +x scripts/test/run_test.py scripts/ocr_extract.py
-        
-        # Run verification, just make sure it prints out PASS
-        python3 scripts/test/run_test.py
+        venv/bin/python3 scripts/test/run_test.py
         ```
 
 2.  **Extract Data from Image**:
     -   A copy of the image file `data/example.png` is provided in the workspace.
-    -   Run the OCR extraction script on this image.
-    -   Command: `rig-files/scripts/venv/bin/python3 scripts/ocr_extract.py data/example.png notes/data/example_metadata.json`
+    -   Run the OCR extraction script on this image:
+        ```bash
+        mkdir -p notes/data
+        venv/bin/python3 scripts/ocr_extract.py data/example.png notes/data/example_metadata.json
         ```
-    -   This will produce a JSON file containing the extracted text and metadata (character frequency, etc.).
-    -   Copy the output a files in `notes/data/example_metadata.json
+    -   This will produce a JSON file containing the extracted text and metadata (character frequency, etc.) at `notes/data/example_metadata.json`.
 
 ## Notes
 

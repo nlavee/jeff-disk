@@ -12,7 +12,7 @@
     {
       "id": "analyze-gemini-flash",
       "name": "Analyze Project",
-      "model": "haiku",
+      "model": "gemini-2.5-flash",
       "continuationMode": "fresh",
       "promptFile": "./prompts/analyze-gemini-flash.md",
       "checkpointedFiles": [
@@ -23,7 +23,7 @@
         {
           "type": "command",
           "command": {
-            "run": "mkdir scripts scripts/test data",
+            "run": "mkdir -p scripts/test data",
             "workingDirectory": "project"
           }
         },
@@ -54,6 +54,13 @@
             "from": "./data/example.png",
             "to": "data/example.png"
           }
+        },
+        {
+          "type": "command",
+          "command": {
+            "run": "python3 -m venv venv && venv/bin/pip install -r scripts/requirements.txt",
+            "workingDirectory": "project"
+          }
         }
       ]
     },
@@ -69,7 +76,7 @@
         {
           "id": "hypothesize-gemini-pro",
           "name": "Hypothesize solution",
-          "model": "opus",
+          "model": "gemini-3-pro-preview",
           "continuationMode": "fresh",
           "promptFile": "./prompts/hypothesize-gemini-pro.md",
           "checkpointedFiles": [
@@ -80,7 +87,7 @@
         {
           "id": "decode-gemini-pro",
           "name": "Decode Solution",
-          "model": "opus",
+          "model": "gemini-3-pro-preview",
           "continuationMode": "continue-previous",
           "promptFile": "./prompts/decode-gemini-pro.md",
           "checkpointedFiles": [
@@ -104,14 +111,14 @@
     {
       "id": "display-results-gemini-flash",
       "name": "Display Results (Web App)",
-      "model": "haiku",
+      "model": "gemini-2.5-flash",
       "continuationMode": "fresh",
       "promptFile": "./prompts/display-results-gemini-flash.md",
       "checkpointedFiles": [
         "notes/**",
         "decoded/**",
         "data/**",
-        "report/**"
+        "output/**"
       ],
       "rigSetup": [
         {
@@ -144,16 +151,9 @@
           }
         },
         {
-          "type": "command",
-          "command": {
-            "run": "python3 -m venv venv && . venv/bin/activate && pip install -r scripts/requirements.txt",
-            "workingDirectory": "project"
-          }
-        },
-        {
           "type": "copy",
           "copy": {
-            "from": "data/example.png",
+            "from": "./data/example.png",
             "to": "output/data"
           }
         }

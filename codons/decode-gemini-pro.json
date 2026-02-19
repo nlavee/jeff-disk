@@ -1,7 +1,7 @@
 {
   "id": "decode-gemini-pro",
   "name": "Decode Solution",
-  "model": "opus",
+  "model": "gemini-3-pro-preview",
   "continuationMode": "continue-previous",
   "promptFile": "./prompts/decode-gemini-pro.md",
   "checkpointedFiles": [
